@@ -45,6 +45,10 @@ html{scroll-behavior:smooth}
 .qb{border-radius:50%!important;background:#fff}
 @media (max-width:760px){.panel{margin:10px 8px 0;border-radius:24px}.site-hdr{width:calc(100% - 24px);top:8px;border-radius:20px}.hero-p>.w{padding-top:150px!important}.site-ftr{border-radius:28px 28px 0 0}}
 @media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}}
+#mobile-menu{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:70;background:#0F1935;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14)!important;border-radius:20px;box-shadow:0 20px 44px rgba(15,25,53,.35);max-height:calc(100vh - 120px);overflow:auto}
+#menu-btn .ic-x{display:none}#menu-btn[aria-expanded="true"] .ic-x{display:block}#menu-btn[aria-expanded="true"] .ic-m{display:none}
+#mobile-menu[hidden]{display:none!important}
+@media(max-width:760px){.util-bar{display:none!important}}
 :focus-visible{outline:2px solid #30A9E1;outline-offset:3px}
 @media(max-width:960px){.nl{display:none!important}}@media(min-width:961px){.mb{display:none!important}}
 body{margin:0;background:#FFFFFF}
@@ -63,7 +67,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <div style="font-family:'Open Sans',Arial,sans-serif;font-weight:300;color:#1A2020;background:#FFFFFF;font-size:16px;line-height:1.65">
 <div role="note" style="background:#30A9E1;color:#0F1935;font-size:13px;font-weight:700;text-align:center;padding:8px 16px;line-height:1.4">Redesign concept for a portfolio assessment. Not the official Detego Global website: visit <a href="https://www.detegoglobal.com/" style="color:#0F1935">detegoglobal.com</a></div>
 <!-- Utility bar -->
-<div class="dk" style="background:#0F1935;color:#D8DEE2;font-size:13px">
+<div class="dk util-bar" style="background:#0F1935;color:#D8DEE2;font-size:13px">
 <div class="w" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-top:9px;padding-bottom:9px">
 <p style="margin:0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center"><span class="m" style="color:#30A9E1;font-size:11px">Events</span><a href="https://detegoglobal.com/events-calendar/" style="color:#fff;text-decoration:none">MSAB Nordic Workshop · Arlandastad, Sweden · 2–3 Dec 2026</a><span aria-hidden="true" style="opacity:.4">/</span><a href="https://detegoglobal.com/events-calendar/" style="color:#fff;text-decoration:none">Florida ICAC Conference · 14–16 Dec 2026</a></p>
 <p style="margin:0;display:flex;gap:18px"><a href="https://mcms.sharefile.com" style="color:#D8DEE2;text-decoration:none">Secure portal login</a><span>EN · ES · PT</span></p>
@@ -89,7 +93,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <div style="display:flex;align-items:center;gap:20px">
 <a class="nl" href="https://detegoglobal.com/contact-us/" style="color:#fff;font-weight:700;font-size:15px;text-decoration:none">Contact</a>
 <a class="bp nl" href="https://detegoglobal.com/request-a-trial/">Request a trial</a>
-<button class="mb" type="button" id="menu-btn" aria-controls="mobile-menu" aria-label="Open menu" aria-expanded="false" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+<button class="mb" type="button" id="menu-btn" aria-controls="mobile-menu" aria-label="Open menu" aria-expanded="false" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:14px"><svg class="ic-m" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="ic-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
 </div>
 </div>
 <nav class="mb" id="mobile-menu" hidden aria-label="Mobile" style="border-top:1px solid rgba(255,255,255,.12);padding:8px 24px 24px;display:grid;font-weight:700">
@@ -273,8 +277,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 </div>
 
 <script>
-(function(){var b=document.getElementById('menu-btn'),m=document.getElementById('mobile-menu');if(!b||!m)return;
-b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');var h=document.querySelector('.site-hdr');if(h)h.classList.toggle('open',o);});})();
+(function(){var b=document.getElementById('menu-btn'),m=document.getElementById('mobile-menu'),h=document.querySelector('.site-hdr');if(!b||!m)return;
+function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');if(h)h.classList.toggle('open',o);}
+set(false);
+b.addEventListener('click',function(){set(m.hidden)});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+window.addEventListener('resize',function(){if(window.innerWidth>960)set(false)});})();
 </script>
 
 <script>
